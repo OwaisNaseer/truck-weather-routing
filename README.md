@@ -121,7 +121,9 @@ The public OSRM and Photon servers are for light use. For production, set `OSRM_
 
 ## Deploy
 
-The repo is set up to run as **one service**: Django serves the API and the built React app (through WhiteNoise).
+**Vercel (used for the live app).** `vercel.json` builds the React app as static files and runs the Django API as a Python function (`api/index.py`). Import the repo in Vercel and deploy, no settings needed.
+
+**Any server or Render.** Django can also serve the built React app itself (through WhiteNoise), so the whole app runs as one service:
 
 ```bash
 cd frontend && npm ci && npm run build
